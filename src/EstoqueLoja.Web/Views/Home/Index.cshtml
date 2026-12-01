@@ -1,0 +1,40 @@
+﻿@model EstoqueLoja.Web.ViewModels.PainelViewModel
+@{
+    ViewData["Title"] = "Início";
+}
+
+<h1 class="h3 mb-1">Estoque da Loja</h1>
+<p class="text-muted mb-4">Controle de categorias e produtos do estoque.</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">Categorias</div>
+            <div class="fs-3 fw-semibold">@Model.TotalCategorias</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">Produtos cadastrados</div>
+            <div class="fs-3 fw-semibold">@Model.TotalProdutos</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">Itens em estoque</div>
+            <div class="fs-3 fw-semibold">@Model.TotalItensEmEstoque</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">Valor total em estoque</div>
+            <div class="fs-3 fw-semibold">@Model.ValorTotalEstoque.ToString("C")</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-primary" asp-controller="Produtos" asp-action="Index">Gerenciar produtos</a>
+    <a class="btn btn-outline-primary" asp-controller="Categorias" asp-action="Index">Gerenciar categorias</a>
+    <a class="btn btn-outline-secondary" href="~/swagger">Testar API (Swagger)</a>
+</div>

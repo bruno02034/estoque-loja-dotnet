@@ -1,0 +1,32 @@
+html {
+  font-size: 15px;
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  background-color: #f6f7f9;
+}
+
+.card {
+  border: 1px solid #e3e6ea;
+}
+
+.table thead th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.field-validation-error,
+.validation-summary-errors {
+  color: #b02a37;
+}
+
+.validation-summary-errors ul {
+  margin-bottom: 0;
+  padding-left: 1.1rem;
+}
+
+.validation-summary-valid {
+  display: none;
+}

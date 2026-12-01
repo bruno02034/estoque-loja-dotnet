@@ -1,0 +1,58 @@
+### Testes da API REST — Estoque da Loja
+### Execute com a aplicação rodando (dotnet run). No VS Code use a extensão "REST Client".
+
+@baseUrl = http://localhost:5030
+
+### 1) Criar uma categoria (necessária antes de criar produtos)
+POST {{baseUrl}}/api/categorias
+Content-Type: application/json
+
+{
+  "nome": "Bebidas",
+  "descricao": "Refrigerantes, sucos e águas"
+}
+
+### 2) Listar produtos
+GET {{baseUrl}}/api/produtos
+
+### 3) Criar produto (201 Created)
+POST {{baseUrl}}/api/produtos
+Content-Type: application/json
+
+{
+  "nome": "Refrigerante Cola 2L",
+  "preco": 9.90,
+  "quantidade": 50,
+  "categoriaId": 1
+}
+
+### 4) Buscar produto por ID (404 se não existir)
+GET {{baseUrl}}/api/produtos/1
+
+### 5) Atualizar produto
+PUT {{baseUrl}}/api/produtos/1
+Content-Type: application/json
+
+{
+  "nome": "Refrigerante Cola 2L Zero",
+  "preco": 10.50,
+  "quantidade": 40,
+  "categoriaId": 1
+}
+
+### 6) Regra de negócio violada: preço negativo (400 Bad Request)
+POST {{baseUrl}}/api/produtos
+Content-Type: application/json
+
+{
+  "nome": "Produto inválido",
+  "preco": -5,
+  "quantidade": 10,
+  "categoriaId": 1
+}
+
+### 7) Regra de negócio violada: excluir categoria com produtos (400 Bad Request)
+DELETE {{baseUrl}}/api/categorias/1
+
+### 8) Remover produto (204 No Content)
+DELETE {{baseUrl}}/api/produtos/1

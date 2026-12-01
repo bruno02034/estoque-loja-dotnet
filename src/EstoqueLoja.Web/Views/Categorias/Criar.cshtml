@@ -1,0 +1,20 @@
+@model EstoqueLoja.Web.ViewModels.CategoriaViewModel
+@{
+    ViewData["Title"] = "Nova categoria";
+}
+
+<h1 class="h3 mb-3">Nova categoria</h1>
+
+<div class="card" style="max-width: 640px;">
+    <div class="card-body">
+        <form asp-controller="Categorias" asp-action="Criar" method="post">
+            <partial name="_Formulario" model="Model" />
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

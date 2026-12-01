@@ -1,0 +1,27 @@
+@model EstoqueLoja.Web.ViewModels.ProdutoViewModel
+@{
+    ViewData["Title"] = "Excluir produto";
+}
+
+<h1 class="h3 mb-3">Excluir produto</h1>
+
+<div class="card" style="max-width: 640px;">
+    <div class="card-body">
+        <p>Tem certeza de que deseja excluir este produto?</p>
+        <dl class="row mb-3">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Nome)</dt>
+            <dd class="col-sm-8">@Model.Nome</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.CategoriaNome)</dt>
+            <dd class="col-sm-8">@Model.CategoriaNome</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Preco)</dt>
+            <dd class="col-sm-8">@Model.Preco?.ToString("C")</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Quantidade)</dt>
+            <dd class="col-sm-8">@Model.Quantidade</dd>
+        </dl>
+
+        <form asp-controller="Produtos" asp-action="Excluir" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn btn-danger">Excluir</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

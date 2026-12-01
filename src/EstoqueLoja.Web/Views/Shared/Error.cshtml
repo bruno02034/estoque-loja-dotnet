@@ -1,0 +1,12 @@
+﻿@model EstoqueLoja.Web.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Erro";
+}
+
+<h1 class="h3 text-danger">Ocorreu um erro inesperado.</h1>
+<p>Não foi possível processar sua solicitação. Tente novamente mais tarde.</p>
+
+@if (Model.ShowRequestId)
+{
+    <p class="small text-muted">Código da requisição: <code>@Model.RequestId</code></p>
+}
